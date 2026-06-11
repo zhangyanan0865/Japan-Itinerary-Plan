@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Japan Travel Plan 2026 · 日本行程规划</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:       #f4ede0;
+    --surface:  #faf6ef;
+    --card:     #fffdf9;
+    --accent:   #b5673a;
+    --accent2:  #d4884f;
+    --warm:     #e8c99a;
+    --text:     #3b2e1e;
+    --text-mid: #6b5740;
+    --text-soft:#9b8672;
+    --border:   #e0d3c0;
+    --border2:  #cec0a8;
+    --warn-bg:  #fff3eb;
+    --warn-bdr: #e8a87a;
+    --note-bg:  #f7f2e8;
+    --green:    #4e7c5f;
+    --green-bg: #edf4f0;
+    --green-bd: #b8d9c6;
+    --blue:     #486f8f;
+    --blue-bg:  #eef4f8;
+    --blue-bd:  #c7d7e2;
+    --purple:   #6b4fa0;
+    --purple-bg:#f0eaf8;
+    --purple-bd:#c9b8e4;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+
+  .header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--border2);
+    padding: 44px 60px 36px;
+  }
+  .header-eyebrow { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; font-weight: 600; }
+  .header-title { font-family: 'Lora', serif; font-size: 42px; font-weight: 500; color: var(--text); line-height: 1.1; margin-bottom: 6px; }
+  .header-title-cn { font-size: 16px; color: var(--text-mid); margin-bottom: 28px; font-weight: 300; }
+  .header-chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { background: var(--card); border: 1px solid var(--border2); border-radius: 3px; padding: 7px 16px; font-size: 13px; color: var(--text-mid); display: flex; flex-direction: column; gap: 2px; }
+  .chip-label { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--text-soft); }
+  .chip-value { font-size: 14px; color: var(--text); font-weight: 600; }
+
+  .order-strip { background: var(--warm); padding: 10px 60px; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--text-mid); border-bottom: 1px solid var(--border2); flex-wrap: wrap; }
+  .order-strip strong { color: var(--accent); font-size: 14px; letter-spacing: 1px; }
+
+  .overview-wrap {
+    background: var(--card);
+    border-bottom: 2px solid var(--border2);
+    padding: 36px 60px 40px;
+  }
+
+  .overview-title, .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .overview-title-en, .section-en { font-family: 'Lora', serif; font-size: 22px; font-weight: 500; color: var(--accent); }
+  .overview-title-cn, .section-cn { font-size: 13px; color: var(--text-soft); }
+  .section-rule { flex: 1; height: 1px; background: linear-gradient(to right, var(--border2), transparent); }
+
+  .timeline {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .tl-stop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 120px;
+    flex: 1;
+  }
+  .tl-dot-row { display: flex; align-items: center; width: 100%; margin-bottom: 10px; }
+  .tl-line-left, .tl-line-right { flex: 1; height: 2px; background: var(--border2); }
+  .tl-line-left.hidden, .tl-line-right.hidden { background: transparent; }
+  .tl-dot { width: 14px; height: 14px; border-radius: 50%; background: var(--accent2); border: 2px solid var(--accent); flex-shrink: 0; z-index: 1; }
+  .tl-dot.home { background: var(--warm); border-color: var(--accent2); }
+  .tl-dot.blue { background: var(--blue-bg); border-color: var(--blue); }
+  .tl-city-en { font-family: 'Lora', serif; font-size: 17px; font-weight: 500; color: var(--text); text-align: center; line-height: 1.2; }
+  .tl-city-cn { font-size: 11px; color: var(--text-soft); text-align: center; margin-top: 1px; margin-bottom: 6px; }
+  .tl-stay { background: var(--note-bg); border: 1px solid var(--border); border-radius: 20px; padding: 4px 12px; font-size: 12px; color: var(--accent); font-weight: 700; text-align: center; margin-bottom: 5px; white-space: nowrap; }
+  .tl-stay.green { background: var(--green-bg); border-color: var(--green-bd); color: var(--green); }
+  .tl-stay.blue { background: var(--blue-bg); border-color: var(--blue-bd); color: var(--blue); }
+  .tl-stay.purple { background: var(--purple-bg); border-color: var(--purple-bd); color: var(--purple); }
+  .tl-dates { font-size: 11px; color: var(--text-soft); text-align: center; line-height: 1.7; }
+  .tl-dates strong { color: var(--text-mid); }
+
+  .main { padding: 36px 60px 60px; max-width: 1160px; }
+  .section-head { margin-top: 36px; }
+
+  .grid { display: grid; gap: 16px; }
+  .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 22px 24px;
+  }
+  .card-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-title-en { font-family: 'Lora', serif; font-size: 19px; color: var(--text); font-weight: 500; }
+  .card-title-cn { font-size: 12px; color: var(--text-soft); }
+  .small-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-soft); font-weight: 700; }
+  .big-num { font-size: 28px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .card p { color: var(--text-mid); font-size: 14px; margin-top: 6px; }
+  .muted { color: var(--text-soft); font-size: 12px; }
+  .em { color: var(--accent); font-weight: 700; }
+
+  .budget-card { border-top: 3px solid var(--accent2); }
+  .budget-row { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 14px; color: var(--text-mid); }
+  .budget-row:last-child { border-bottom: none; }
+  .budget-row strong { color: var(--text); }
+  .budget-total { background: var(--note-bg); border: 1px solid var(--border); border-radius: 3px; padding: 12px 14px; margin-top: 12px; color: var(--text); font-weight: 700; }
+
+  .schedule-table {
+    width: 100%;
+    margin-top: 8px;
+    border-collapse: collapse;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .schedule-table thead tr { background: var(--note-bg); border-bottom: 2px solid var(--border2); }
+  .schedule-table th { padding: 10px 14px; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-soft); font-weight: 700; text-align: left; }
+  .schedule-table td { padding: 13px 14px; font-size: 14px; color: var(--text-mid); border-bottom: 1px solid var(--border); vertical-align: top; }
+  .schedule-table tr:last-child td { border-bottom: none; }
+  .td-date { font-weight: 700; color: var(--accent); white-space: nowrap; font-size: 14px; }
+  .td-date-cn { font-size: 11px; color: var(--text-soft); font-weight: 400; display: block; margin-top: 2px; }
+  .td-event { font-weight: 600; color: var(--text); }
+  .td-event-cn { font-size: 12px; color: var(--text-soft); display: block; margin-top: 3px; line-height: 1.5; }
+  .stay-pill { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .stay-pill.green { background: var(--green-bg); border: 1px solid var(--green-bd); color: var(--green); }
+  .stay-pill.amber { background: var(--warn-bg); border: 1px solid var(--warn-bdr); color: var(--accent2); }
+  .stay-pill.blue { background: var(--blue-bg); border: 1px solid var(--blue-bd); color: var(--blue); }
+  .stay-pill.purple { background: var(--purple-bg); border: 1px solid var(--purple-bd); color: var(--purple); }
+
+  .route-card { position: relative; overflow: hidden; }
+  .route-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--accent2); }
+  .route-meta { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; margin-top: 12px; font-size: 14px; }
+  .route-meta .label { color: var(--text-soft); font-size: 12px; letter-spacing: 1px; text-transform: uppercase; }
+  .route-meta .value { color: var(--text-mid); }
+  .route-meta .value strong { color: var(--text); }
+
+  .hotel-card { border-top: 3px solid var(--green-bd); }
+  .hotel-name { font-size: 17px; color: var(--text); font-weight: 700; }
+  .hotel-meta { color: var(--text-mid); font-size: 13px; margin-top: 6px; }
+  .price-tag { display: inline-block; margin-top: 10px; background: var(--note-bg); border: 1px solid var(--border); color: var(--accent); border-radius: 3px; padding: 4px 10px; font-size: 12px; font-weight: 700; }
+
+  .food-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 4px; padding: 0; overflow: hidden; }
+  .food-city { padding: 18px 22px; border-bottom: 1px solid var(--border); }
+  .food-city:last-child { border-bottom: none; }
+  .food-city h3 { font-family: 'Lora', serif; font-size: 19px; font-weight: 500; color: var(--accent); margin-bottom: 8px; }
+  .food-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+  .food-item { background: var(--note-bg); border: 1px solid var(--border); border-radius: 3px; padding: 9px 12px; font-size: 13px; color: var(--text-mid); }
+  .food-item strong { color: var(--text); }
+  .food-note { margin-top: 12px; padding: 12px 14px; background: var(--warn-bg); border: 1px solid var(--warn-bdr); color: var(--text-mid); font-size: 13px; }
+
+
+
+  /* Focus day detailed route */
+  .focus-day { background: var(--card); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 24px; }
+  .focus-head { background: var(--note-bg); border-bottom: 2px solid var(--border2); padding: 18px 22px; display: flex; justify-content: space-between; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+  .focus-title { font-family: 'Lora', serif; font-size: 22px; color: var(--accent); font-weight: 500; }
+  .focus-sub { font-size: 13px; color: var(--text-soft); margin-top: 3px; }
+  .focus-badge { background: var(--warn-bg); border: 1px solid var(--warn-bdr); color: var(--accent); border-radius: 3px; padding: 6px 12px; font-size: 13px; font-weight: 600; }
+  .step-list { padding: 6px 22px 20px; }
+  .route-step { display: grid; grid-template-columns: 118px 1fr 170px; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--border); align-items: start; }
+  .route-step:last-child { border-bottom: none; }
+  .step-time { color: var(--accent); font-weight: 700; font-size: 15px; }
+  .step-time span { display:block; color: var(--text-soft); font-weight: 400; font-size: 11px; margin-top: 2px; }
+  .step-main { color: var(--text-mid); font-size: 14px; }
+  .step-main strong { color: var(--text); font-size: 15px; }
+  .step-main em { color: var(--accent); font-style: normal; font-weight: 600; }
+  .step-cost { background: var(--note-bg); border: 1px solid var(--border); border-radius: 3px; padding: 8px 10px; font-size: 13px; color: var(--text-mid); }
+  .step-cost strong { color: var(--text); }
+  .risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 0 22px 22px; }
+  .risk-card { background: var(--warn-bg); border: 1px solid var(--warn-bdr); border-radius: 3px; padding: 12px 14px; font-size: 13px; color: var(--text-mid); }
+  .risk-card strong { color: var(--accent); display:block; margin-bottom: 4px; }
+  .cost-summary { background: var(--green-bg); border-top: 1px solid var(--green-bd); padding: 14px 22px; display: flex; gap: 18px; flex-wrap: wrap; font-size: 14px; color: var(--text-mid); }
+  .cost-summary strong { color: var(--green); }
+
+  .todo-list { list-style: none; display: grid; gap: 8px; }
+  .todo-list li { background: var(--card); border: 1px solid var(--border); padding: 10px 14px; border-radius: 3px; font-size: 14px; color: var(--text-mid); }
+  .todo-list strong { color: var(--text); }
+
+  .footer { border-top: 1px solid var(--border2); padding: 18px 60px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-soft); background: var(--surface); }
+  .page-tag { color: var(--accent); font-weight: 700; letter-spacing: 1px; }
+
+  @media (max-width: 820px) {
+    .header, .main, .footer, .order-strip, .overview-wrap { padding-left: 20px; padding-right: 20px; }
+    .header-title { font-size: 34px; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .food-list { grid-template-columns: 1fr; }
+    .schedule-table { display: block; overflow-x: auto; }
+    .tl-stop { min-width: 92px; }
+    .route-meta { grid-template-columns: 92px 1fr; }
+    .route-step { grid-template-columns: 1fr; gap: 8px; }
+    .risk-grid { grid-template-columns: 1fr; }
+
+  }
+
+  .option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin-top: 14px; }
+  .option-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent2); border-radius: 4px; padding: 16px 18px; }
+  .option-card.primary { border-left-color: var(--green); }
+  .option-card.warn { border-left-color: var(--accent); background: var(--warn-bg); }
+  .option-title { font-weight: 700; color: var(--text); margin-bottom: 6px; font-size: 16px; }
+  .option-meta { color: var(--text-mid); font-size: 14px; line-height: 1.55; }
+  .placeholder-note { background: var(--note-bg); border: 1px dashed var(--border2); border-radius: 4px; padding: 14px 16px; color: var(--text-mid); font-size: 14px; margin-top: 12px; }
+  .mini-tag { display: inline-block; margin: 2px 4px 2px 0; padding: 2px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--note-bg); color: var(--text-mid); font-size: 12px; }
+
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-eyebrow">Japan Travel · July 2026 · Draft Framework</div>
+  <div class="header-title">Japan Itinerary Plan</div>
+  <div class="header-title-cn">日本行程规划初版 · 大阪 · 奈良 · 松江 · 京都 · 富士山 · 东京</div>
+  <div class="header-chips">
+    <div class="chip"><span class="chip-label">Travel Dates / 日本段</span><span class="chip-value">13 Jul – 26 Jul 2026</span></div>
+    <div class="chip"><span class="chip-label">Group / 人数</span><span class="chip-value">4 people · 4人</span></div>
+    <div class="chip"><span class="chip-label">Main Structure / 主结构</span><span class="chip-value">Conference + Kansai + Fuji + Tokyo</span></div>
+    <div class="chip"><span class="chip-label">Budget Target / 预算线</span><span class="chip-value">¥8,000–9,000 RMB / person</span></div>
+  </div>
+</div>
+
+<div class="order-strip">
+  📌 Status / 状态：<strong>Initial planning page · 初步框架版</strong> · Major transport and accommodation inserted · 细节可继续补充
+</div>
+
+<div class="overview-wrap">
+  <div class="overview-title">
+    <div class="overview-title-en">Route Overview</div>
+    <div class="overview-title-cn">路线概览</div>
+  </div>
+
+  <div class="timeline">
+    <div class="tl-stop">
+      <div class="tl-dot-row"><div class="tl-line-left hidden"></div><div class="tl-dot home"></div><div class="tl-line-right"></div></div>
+      <div class="tl-city-en">Osaka</div><div class="tl-city-cn">大阪</div>
+      <div class="tl-stay green">13–15 Jul</div>
+      <div class="tl-dates">Arrival<br><strong>KIX 20:30</strong></div>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot-row"><div class="tl-line-left"></div><div class="tl-dot blue"></div><div class="tl-line-right"></div></div>
+      <div class="tl-city-en">Nara</div><div class="tl-city-cn">奈良</div>
+      <div class="tl-stay blue">Day trip</div>
+      <div class="tl-dates"><strong>14 Jul</strong><br>return Osaka</div>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot-row"><div class="tl-line-left"></div><div class="tl-dot"></div><div class="tl-line-right"></div></div>
+      <div class="tl-city-en">Matsue</div><div class="tl-city-cn">松江</div>
+      <div class="tl-stay purple">15–19 Jul</div>
+      <div class="tl-dates">Conference<br><strong>4 nights</strong></div>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot-row"><div class="tl-line-left"></div><div class="tl-dot"></div><div class="tl-line-right"></div></div>
+      <div class="tl-city-en">Osaka</div><div class="tl-city-cn">大阪</div>
+      <div class="tl-stay green">19–21 Jul</div>
+      <div class="tl-dates">USJ<br><strong>20 Jul</strong></div>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot-row"><div class="tl-line-left"></div><div class="tl-dot"></div><div class="tl-line-right"></div></div>
+      <div class="tl-city-en">Kyoto</div><div class="tl-city-cn">京都</div>
+      <div class="tl-stay green">21–23 Jul</div>
+      <div class="tl-dates">City walk<br><strong>2 nights</strong></div>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot-row"><div class="tl-line-left"></div><div class="tl-dot blue"></div><div class="tl-line-right"></div></div>
+      <div class="tl-city-en">Fuji</div><div class="tl-city-cn">河口湖</div>
+      <div class="tl-stay blue">Transit</div>
+      <div class="tl-dates"><strong>23 Jul</strong><br>light visit</div>
+    </div>
+    <div class="tl-stop">
+      <div class="tl-dot-row"><div class="tl-line-left"></div><div class="tl-dot home"></div><div class="tl-line-right hidden"></div></div>
+      <div class="tl-city-en">Tokyo</div><div class="tl-city-cn">东京</div>
+      <div class="tl-stay green">23–26 Jul</div>
+      <div class="tl-dates">Disney<br><strong>25 Jul</strong></div>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <div class="section-head">
+    <div class="section-en">Budget Frame</div>
+    <div class="section-cn">初步预算框架</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="grid grid-3">
+    <div class="card budget-card">
+      <div class="small-label">Normal travel budget</div>
+      <div class="big-num">¥8,000–9,000</div>
+      <p>正常吃喝、正常游玩、两个乐园、适量纪念品的现实预算线，折合约 €1,015–1,145 / 人。</p>
+    </div>
+    <div class="card budget-card">
+      <div class="small-label">Accommodation fixed</div>
+      <div class="big-num">≈ ¥1,735</div>
+      <p>个人住宿支出，不含松江段。松江住宿由会议/老板相关安排支付，不计入个人住宿总额。</p>
+    </div>
+    <div class="card budget-card">
+      <div class="small-label">Transport after reimbursement</div>
+      <div class="big-num">≈ ¥1,500–2,000</div>
+      <p>松江往返大阪高速巴士后续报销后，个人交通现实区间约 ¥1,500–1,800，保守上限约 ¥2,000。</p>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:16px;">
+    <div class="card budget-card">
+      <div class="card-title"><div class="card-title-en">Cost Structure</div><div class="card-title-cn">费用结构</div></div>
+      <div class="budget-row"><span>住宿 Accommodation</span><strong>≈ ¥1,735 / 人</strong></div>
+      <div class="budget-row"><span>交通 Transport</span><strong>≈ ¥1,500–2,000 / 人</strong></div>
+      <div class="budget-row"><span>USJ + Disney 门票</span><strong>≈ ¥920 / 人</strong></div>
+      <div class="budget-row"><span>正常吃喝 Food & drinks</span><strong>≈ ¥1,800–2,500 / 人</strong></div>
+      <div class="budget-row"><span>纪念品 / 小购物</span><strong>≈ ¥800–1,500 / 人</strong></div>
+      <div class="budget-total">心理线：目标 ¥8,000；正常安全线 ¥9,000；尽量不超过 ¥10,000。</div>
+    </div>
+    <div class="card budget-card">
+      <div class="card-title"><div class="card-title-en">Planning Logic</div><div class="card-title-cn">规划逻辑</div></div>
+      <p><span class="em">大交通提前订：</span>大阪⇄松江高速巴士、三岛→河口湖、河口湖→东京、京都→三岛新干线。</p>
+      <p><span class="em">小交通灵活刷卡：</span>南海、近铁、阪急、地铁、JR 短途等，以 Suica / ICOCA 或 Apple Pay Visa touch 为主。</p>
+      <p><span class="em">乐园日单独预算：</span>USJ 和东京迪士尼门票已单独计入，纪念品预算建议另设，不和日常吃喝混在一起。</p>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-en">Daily Schedule</div>
+    <div class="section-cn">时间日程</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <table class="schedule-table">
+    <thead>
+      <tr>
+        <th>Date / 日期</th>
+        <th>Plan / 行程</th>
+        <th>Transport / 交通</th>
+        <th>Stay / 住宿</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="td-date">Mon 13 Jul<span class="td-date-cn">7月13日 周一</span></td>
+        <td><span class="td-event">Arrive Osaka · 抵达大阪</span><span class="td-event-cn">成都双流经北京转机，20:30 抵达关西机场 KIX T1。</span></td>
+        <td>南海电铁 / Nankai Airport Express → 大阪市区</td>
+        <td><span class="stay-pill green">Royal Namba South</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Tue 14 Jul<span class="td-date-cn">7月14日 周二</span></td>
+        <td><span class="td-event">Nara day trip · 奈良一日往返</span><span class="td-event-cn">奈良公园、东大寺周边，晚上回大阪。</span></td>
+        <td>近铁奈良线 / Kintetsu Nara Line</td>
+        <td><span class="stay-pill green">Royal Namba South</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Wed 15 Jul<span class="td-date-cn">7月15日 周三</span></td>
+        <td><span class="td-event">Osaka → Matsue · 大阪前往松江</span><span class="td-event-cn">上午高速巴士，下午抵达松江。</span></td>
+        <td>09:00 大阪梅田 → 13:37 JR松江站，高速巴士 Kunibiki-go</td>
+        <td><span class="stay-pill purple">New Matsue City Hotel</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Thu–Sat 16–18 Jul<span class="td-date-cn">7月16–18日</span></td>
+        <td><span class="td-event">Matsue / Izumo / Conference · 松江与岛根周边</span><span class="td-event-cn">会议时间待定，空余时间安排松江城、宍道湖、出云大社、足立美术馆等。</span></td>
+        <td>本地 JR / 一畑电车 / 巴士 / 现场灵活安排</td>
+        <td><span class="stay-pill purple">New Matsue City Hotel</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Sun 19 Jul<span class="td-date-cn">7月19日 周日</span></td>
+        <td><span class="td-event">Matsue → Osaka · 返回大阪</span><span class="td-event-cn">早班高速巴士回大阪，中午到达梅田，下午大阪市区。</span></td>
+        <td>07:25 JR松江站 → 12:02 大阪梅田，高速巴士 Kunibiki-go</td>
+        <td><span class="stay-pill green">九条南日式民宿</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Mon 20 Jul<span class="td-date-cn">7月20日 周一</span></td>
+        <td><span class="td-event">Universal Studios Japan · 大阪环球影城</span><span class="td-event-cn">全天 USJ，门票预算约 ¥463 RMB / 人。</span></td>
+        <td>九条 / 西九条 → Universal City，JR 梦咲线等</td>
+        <td><span class="stay-pill green">九条南日式民宿</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Tue 21 Jul<span class="td-date-cn">7月21日 周二</span></td>
+        <td><span class="td-event">Osaka → Kyoto · 大阪前往京都</span><span class="td-event-cn">中午或下午移动至京都，入住四条乌丸附近。</span></td>
+        <td>阪急京都线 / Hankyu Kyoto Line，大阪梅田 → 乌丸</td>
+        <td><span class="stay-pill blue">Sotetsu Fresa Inn Kyoto-Shijokarasuma</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Wed 22 Jul<span class="td-date-cn">7月22日 周三</span></td>
+        <td><span class="td-event">Kyoto full day · 京都一日游</span><span class="td-event-cn">路线待细化。可考虑伏见稻荷、清水寺、二年坂三年坂、祇园、鸭川等。若公交地铁多次移动，可买地下铁・巴士一日券 ¥1100。</span></td>
+        <td>京都地铁 / 市巴士 / 步行，视路线决定是否买一日券</td>
+        <td><span class="stay-pill blue">Sotetsu Fresa Inn Kyoto-Shijokarasuma</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Thu 23 Jul<span class="td-date-cn">7月23日 周四</span></td>
+        <td><span class="td-event">Kyoto → Fuji → Tokyo · 京都经富士山到东京</span><span class="td-event-cn">当天为最复杂交通日：京都新干线到三岛，三岛大巴到河口湖，轻量游览后高速巴士到东京。</span></td>
+        <td>京都→三岛新干线；11:20 三岛站南口→12:50 河口湖站；傍晚河口湖→东京站</td>
+        <td><span class="stay-pill green">N+ Hotel Tokyo Nihonbashi</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Fri 24 Jul<span class="td-date-cn">7月24日 周五</span></td>
+        <td><span class="td-event">Tokyo city day · 东京市区一日</span><span class="td-event-cn">东京路线待细化。可按购物、街区、展览或经典景点组合。</span></td>
+        <td>东京地铁 / 都营地铁 / JR，Suica/ICOCA 或可用 Visa touch 线路</td>
+        <td><span class="stay-pill green">N+ Hotel Tokyo Nihonbashi</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Sat 25 Jul<span class="td-date-cn">7月25日 周六</span></td>
+        <td><span class="td-event">Tokyo Disney · 东京迪士尼</span><span class="td-event-cn">两种方案占位：A 极限 1天2园，预算暂记 ¥781 RMB / 人，需确认当日票种；B 主玩 Disneyland，门票预算约 ¥457 RMB / 人。</span></td>
+        <td>日本桥 → 舞浜站；园区间移动以 Disney Resort Line / 步行与现场规则为准</td>
+        <td><span class="stay-pill green">N+ Hotel Tokyo Nihonbashi</span></td>
+      </tr>
+      <tr>
+        <td class="td-date">Sun 26 Jul<span class="td-date-cn">7月26日 周日</span></td>
+        <td><span class="td-event">Tokyo → Airports · 东京分流去机场</span><span class="td-event-cn">四人分流：2人去羽田 HND，2人去成田 NRT。两组均从日本桥 / T-CAT 逻辑出发。</span></td>
+        <td>HND组：T-CAT → 羽田；NRT组：T-CAT → 成田；均预留备选铁路方案</td>
+        <td><span class="stay-pill amber">Flight day</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="section-head">
+    <div class="section-en">Accommodation</div>
+    <div class="section-cn">住宿整理</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card hotel-card">
+      <div class="hotel-name">Royal Namba South · 大阪第一段</div>
+      <div class="hotel-meta">7/13–7/15 · 2 nights · 4 people<br>1-chome-4-5 Ebisuhonmachi, Naniwa-ku, Osaka</div>
+      <div class="price-tag">个人承担：€40.94，约 ¥322 / 人</div>
+    </div>
+    <div class="card hotel-card">
+      <div class="hotel-name">New Matsue City Hotel · 松江段</div>
+      <div class="hotel-meta">7/15–7/19 · 4 nights · 4 people<br>Nishichamachi 40-1, Matsue, Shimane</div>
+      <div class="price-tag">老板支付 / 报销，不计入个人住宿支出</div>
+    </div>
+    <div class="card hotel-card">
+      <div class="hotel-name">九条南日式民宿 · 大阪第二段</div>
+      <div class="hotel-meta">7/19–7/21 · 2 nights · 4 people<br>大阪市西区九条南 3-8-2</div>
+      <div class="price-tag">个人承担：¥247.48 RMB，约 €31.5 / 人</div>
+    </div>
+    <div class="card hotel-card">
+      <div class="hotel-name">Sotetsu Fresa Inn Kyoto-Shijokarasuma · 京都段</div>
+      <div class="hotel-meta">7/21–7/23 · 2 nights · 2 twin rooms<br>Shimogyo Ward, Dojishacho, 160, Kyoto</div>
+      <div class="price-tag">个人承担：¥390.30 RMB，约 €49.6 / 人</div>
+    </div>
+    <div class="card hotel-card">
+      <div class="hotel-name">N+ Hotel Tokyo Nihonbashi · 东京段</div>
+      <div class="hotel-meta">7/23–7/26 · 3 nights · 2 twin rooms<br>Nihonbashi Hamacho, 2-23-8, Chuo-ku, Tokyo</div>
+      <div class="price-tag">个人承担：¥775.20 RMB，约 €98.5 / 人</div>
+    </div>
+    <div class="card hotel-card">
+      <div class="hotel-name">Accommodation total · 住宿合计</div>
+      <div class="hotel-meta">不含松江段，覆盖个人承担的 9 晚住宿。</div>
+      <div class="price-tag">约 ¥1,730–1,735 RMB / 人，约 €220 / 人</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-en">Transport Framework</div>
+    <div class="section-cn">交通框架</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card route-card">
+      <div class="card-title"><div class="card-title-en">Kansai Airport → Osaka</div><div class="card-title-cn">关西机场到大阪</div></div>
+      <div class="route-meta">
+        <div class="label">Mode</div><div class="value">南海电铁 Nankai Airport Express</div>
+        <div class="label">Budget</div><div class="value"><strong>¥930–1100 JPY / 人</strong></div>
+        <div class="label">Ticket</div><div class="value">现场刷 IC 卡；若闸机支持 Visa touch 可尝试 Apple Pay Visa</div>
+      </div>
+    </div>
+    <div class="card route-card">
+      <div class="card-title"><div class="card-title-en">Osaka ⇄ Nara</div><div class="card-title-cn">大阪奈良往返</div></div>
+      <div class="route-meta">
+        <div class="label">Mode</div><div class="value">近铁奈良线 Kintetsu Nara Line</div>
+        <div class="label">Budget</div><div class="value"><strong>约 ¥1360 JPY / 人往返</strong></div>
+        <div class="label">Ticket</div><div class="value">优先找 Visa touch 闸机尝试 Apple Pay Visa；失败则刷 IC 卡。不要坐 Limited Express 特急</div>
+      </div>
+    </div>
+    <div class="card route-card">
+      <div class="card-title"><div class="card-title-en">Osaka ⇄ Matsue</div><div class="card-title-cn">大阪松江高速巴士</div></div>
+      <div class="route-meta">
+        <div class="label">Outbound</div><div class="value">7/15 09:00 大阪梅田 → 13:37 JR松江站</div>
+        <div class="label">Return</div><div class="value">7/19 07:25 JR松江站 → 12:02 大阪梅田</div>
+        <div class="label">Budget</div><div class="value">约 ¥3900–6000 JPY / 人 / 单程，后续报销</div>
+      </div>
+    </div>
+    <div class="card route-card">
+      <div class="card-title"><div class="card-title-en">Osaka → Kyoto</div><div class="card-title-cn">大阪到京都</div></div>
+      <div class="route-meta">
+        <div class="label">Mode</div><div class="value">阪急京都线 Hankyu Kyoto Line</div>
+        <div class="label">Budget</div><div class="value"><strong>约 ¥410 JPY / 人</strong></div>
+        <div class="label">Ticket</div><div class="value">大阪梅田 → 乌丸；刷 IC 卡或 Visa touch 视现场支持</div>
+      </div>
+    </div>
+    <div class="card route-card">
+      <div class="card-title"><div class="card-title-en">Kyoto → Mishima → Kawaguchiko</div><div class="card-title-cn">京都经三岛到河口湖</div></div>
+      <div class="route-meta">
+        <div class="label">Shinkansen</div><div class="value">京都 → 三岛，早上 08:00–08:30 左右，确认停靠 Mishima</div>
+        <div class="label">Bus</div><div class="value">11:20 三岛站南口2号线 → 12:50 河口湖站</div>
+        <div class="label">Budget</div><div class="value">新干线约 ¥10,780 JPY；巴士 ¥2,500 JPY / 人</div>
+      </div>
+    </div>
+    <div class="card route-card">
+      <div class="card-title"><div class="card-title-en">Kawaguchiko → Tokyo → Airports</div><div class="card-title-cn">河口湖到东京与机场分流</div></div>
+      <div class="route-meta">
+        <div class="label">Fuji → Tokyo</div><div class="value">河口湖站 → 东京站日本桥口，高速巴士，傍晚 17:00/17:30 左右</div>
+        <div class="label">HND group</div><div class="value">2人：T-CAT → 羽田机场，机场大巴约 ¥1000 JPY / 人</div>
+        <div class="label">NRT group</div><div class="value">2人：T-CAT → 成田机场，机场大巴约 ¥3100 JPY / 人</div>
+      </div>
+    </div>
+  </div>
+
+
+
+
+
+
+
+  <div class="section-head">
+    <div class="section-en">Daily Detail Modules</div>
+    <div class="section-cn">每日细化与占位模块 · 按时间顺序</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">14 Jul · Osaka ⇄ Nara</div>
+        <div class="focus-sub">7月14日周二 · 大阪住处出发，近铁奈良线往返。目标是奈良公园、东大寺周边，晚上回大阪。</div>
+      </div>
+      <div class="focus-badge">Day Trip · 一日往返</div>
+    </div>
+
+    <div class="step-list">
+      <div class="route-step">
+        <div class="step-time">Morning<span>Hotel → Osaka-Namba</span></div>
+        <div class="step-main"><strong>Royal Namba South → 大阪难波 / Osaka-Namba</strong><br>从住宿出发前往近铁大阪难波站。根据当天实际出门点，可步行、地铁短程或转乘到大阪难波。若使用 Osaka Metro，现场可看是否有 Visa touch 闸机；没有则刷 IC 卡。</div>
+        <div class="step-cost"><strong>市内短程</strong><br>约 ¥200–300 JPY / 人。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">Outbound<span>Kintetsu Nara Line</span></div>
+        <div class="step-main"><strong>大阪难波 → 近铁奈良</strong><br>乘近铁奈良线，选择急行或快速急行即可。不要买 Limited Express 特急，因为特急需要额外特急券，而且对这段行程意义不大。到近铁奈良站后步行进入奈良公园、东大寺一带。</div>
+        <div class="step-cost"><strong>约 ¥680 JPY / 人</strong><br>单程。优先尝试 Apple Pay Visa touch，失败则刷 IC 卡。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">Daytime<span>Nara walking route</span></div>
+        <div class="step-main"><strong>近铁奈良站 → 奈良公园 → 东大寺 / 春日大社周边</strong><br>奈良当天以步行为主。美食候选可放志津香釜饭与中谷堂手打麻薯，具体按排队和路线现场决定。</div>
+        <div class="step-cost"><strong>现场预算</strong><br>餐饮、门票、小吃另计。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">Evening<span>Return</span></div>
+        <div class="step-main"><strong>近铁奈良 → 大阪难波 → Royal Namba South</strong><br>回程继续乘近铁奈良线返回大阪难波，再回住宿。注意进出站必须使用同一种支付方式：若去程进站刷 Apple Pay Visa，出站也必须刷同一张 Apple Pay Visa；不要混刷 Suica/ICOCA。</div>
+        <div class="step-cost"><strong>往返约 ¥1,360 JPY / 人</strong><br>不含大阪市内短程。</div>
+      </div>
+    </div>
+
+    <div class="risk-grid">
+      <div class="risk-card"><strong>支付策略</strong>近铁奈良线可优先找 Visa touch / タッチ決済 闸机，可能触发 Apple Pay Visa 返现；没有标识就刷 IC 卡。</div>
+      <div class="risk-card"><strong>线路原则</strong>选近铁而不是 JR，因为近铁奈良站离奈良公园更近。</div>
+      <div class="risk-card"><strong>预算口径</strong>交通核心约 ¥1,360 JPY / 人往返；大阪市内接驳另加少量。</div>
+    </div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">15 Jul · Osaka → Matsue</div>
+        <div class="focus-sub">7月15日周三 · 从大阪第一段住宿退房，前往梅田阪急三番街高速巴士站，乘 Kunibiki-go 前往松江。</div>
+      </div>
+      <div class="focus-badge">Highway Bus · 需提前订</div>
+    </div>
+
+    <div class="step-list">
+      <div class="route-step">
+        <div class="step-time">07:50–08:00<span>Hotel departure</span></div>
+        <div class="step-main"><strong>Royal Namba South → 大阪梅田 / 阪急三番街高速巴士站</strong><br>带行李出发，建议不要晚于 08:00 离开住宿。路线可用大阪地铁或短程转乘到梅田，目标是阪急三番街高速巴士站。到站后先确认上车口、上厕所、准备水和简单早餐。</div>
+        <div class="step-cost"><strong>市内短程</strong><br>约 ¥250–400 JPY / 人。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">09:00–13:37<span>Kunibiki-go</span></div>
+        <div class="step-main"><strong>大阪梅田 → JR松江站</strong><br>高速巴士 くにびき号 / Kunibiki-go。上车点为大阪梅田阪急三番街高速巴士站，下车点为 JR 松江站。车程较长，上车前务必上厕所，并准备水、零食、充电宝和耳机。</div>
+        <div class="step-cost"><strong>约 ¥3,900–6,000 JPY / 人</strong><br>后续报销；建议提前订票。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">13:37 onward<span>Matsue arrival</span></div>
+        <div class="step-main"><strong>JR松江站 → New Matsue City Hotel</strong><br>抵达松江后前往酒店。可根据行李和天气选择步行、本地巴士或出租车。松江本地交通不一定每处都支持 IC 卡或 Visa touch，建议准备现金。</div>
+        <div class="step-cost"><strong>现场预算</strong><br>短程交通按实际 A。</div>
+      </div>
+    </div>
+
+    <div class="risk-grid">
+      <div class="risk-card"><strong>订票网站</strong>Japan Bus Online / 阪急高速巴士 / 一畑巴士相关页面，后续以可订页面为准。</div>
+      <div class="risk-card"><strong>报销口径</strong>大阪⇄松江两段大巴后续报销，因此个人最终预算可不计入，但需要先准备垫付现金流。</div>
+      <div class="risk-card"><strong>当天原则</strong>这天不安排大阪上午游玩，核心任务是准时上车和顺利抵达松江。</div>
+    </div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">16–18 Jul · Matsue / Izumo / Conference Buffer</div>
+        <div class="focus-sub">7月16–18日 · 松江会议与岛根周边占位。会议具体时间未定，因此先保留松江本地、出云一日、足立美术馆/由志园/玉造温泉等模块。</div>
+      </div>
+      <div class="focus-badge">Placeholder · 待细化</div>
+    </div>
+    <div class="option-grid">
+      <div class="option-card primary"><div class="option-title">松江市内轻量线</div><div class="option-meta">New Matsue City Hotel → 松江城 / 小泉八云纪念馆 / 宍道湖夕阳。交通以步行、本地巴士或短程出租车为主。适合会议半天或傍晚空档。</div></div>
+      <div class="option-card"><div class="option-title">出云大社一日线</div><div class="option-meta">松江 → 出云市 / 出云大社方向。可用 JR 或一畑电车，具体班次后续根据会议日程填入。建议准备现金，岛根本地交通不完全按大城市逻辑运行。</div></div>
+      <div class="option-card"><div class="option-title">足立美术馆 / 由志园 / 温泉备选</div><div class="option-meta">作为天气好或会议空档较长时的备选。后续需要确认开放时间、巴士班次和是否需要预约。</div></div>
+    </div>
+    <div class="placeholder-note">后续需要补充：会议具体时间表、每天午餐是否由会议覆盖、松江本地交通票价、是否需要单独购买一畑电车/巴士票。</div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">19 Jul · Matsue → Osaka</div>
+        <div class="focus-sub">7月19日周日 · 从松江早班高速巴士返回大阪梅田，中午到达后转去九条南日式民宿。</div>
+      </div>
+      <div class="focus-badge">Highway Bus · 需提前订</div>
+    </div>
+
+    <div class="step-list">
+      <div class="route-step">
+        <div class="step-time">06:40–06:55<span>Hotel departure</span></div>
+        <div class="step-main"><strong>New Matsue City Hotel → JR松江站</strong><br>早班车时间较早，建议提前退房或前一晚整理好行李。早上直接前往 JR 松江站巴士上车点，留出找站台和上厕所的时间。</div>
+        <div class="step-cost"><strong>短程交通</strong><br>步行 / 巴士 / 出租车视实际决定。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">07:25–12:02<span>Kunibiki-go</span></div>
+        <div class="step-main"><strong>JR松江站 → 大阪梅田</strong><br>高速巴士 くにびき号 / Kunibiki-go 返回大阪。下车点为大阪梅田阪急三番街附近。车程较长，早餐可提前买好，上车前先去厕所。</div>
+        <div class="step-cost"><strong>约 ¥3,900–6,000 JPY / 人</strong><br>后续报销；建议提前订票。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">12:02 onward<span>Osaka arrival</span></div>
+        <div class="step-main"><strong>大阪梅田 → 九条南日式民宿</strong><br>中午到梅田后前往大阪第二段住宿。可用大阪地铁/JR组合，若行李多且四人同行，也可短程打车分摊。下午可安排心斋桥、道顿堀、梅田或大阪市区轻量活动。</div>
+        <div class="step-cost"><strong>市内转移</strong><br>刷 IC 卡；若多点移动再考虑大阪地铁一日券。</div>
+      </div>
+    </div>
+
+    <div class="risk-grid">
+      <div class="risk-card"><strong>早班提醒</strong>7:25 发车，不能把退房、早餐和找站台都压到最后十分钟。</div>
+      <div class="risk-card"><strong>大阪下午</strong>到达后不要安排太重，第二天是 USJ，下午适合住宿整理、吃饭和市区轻量游。</div>
+      <div class="risk-card"><strong>交通卡</strong>大阪市内转移优先 IC 卡；若当天坐 Osaka Metro 3–4 次以上，再考虑 Enjoy Eco Card。</div>
+    </div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">20 Jul · Universal Studios Japan</div>
+        <div class="focus-sub">7月20日周一 · 大阪环球影城占位。住宿在九条南，去 USJ 的交通相对顺。</div>
+      </div>
+      <div class="focus-badge">Theme Park · 已定日期</div>
+    </div>
+    <div class="step-list">
+      <div class="route-step"><div class="step-time">Morning<span>Hotel → USJ</span></div><div class="step-main"><strong>九条南日式民宿 → 西九条 / Universal City → USJ</strong><br>以 JR 梦咲线 / 樱岛线进入 Universal City 为主。早上建议早点出门，避免开园前排队和换乘压力。</div><div class="step-cost"><strong>约 ¥200–400 JPY / 人 / 单程</strong><br>交通刷 IC 卡；USJ 门票预算约 ¥463 RMB / 人。</div></div>
+      <div class="route-step"><div class="step-time">Daytime<span>USJ</span></div><div class="step-main"><strong>全天园区游玩</strong><br>快速通道暂不写入基础预算。餐饮、储物柜、纪念品另设预算，纪念品不和普通吃喝混在一起。</div><div class="step-cost"><strong>乐园消费另计</strong><br>建议纪念品预算单列。</div></div>
+      <div class="route-step"><div class="step-time">Evening<span>Return</span></div><div class="step-main"><strong>USJ → 九条南日式民宿</strong><br>晚间按体力决定是否回住宿休息或顺路吃晚饭。第二天要前往京都，不建议太晚整理行李。</div><div class="step-cost"><strong>刷 IC 卡</strong><br>现场按实际路线扣费。</div></div>
+    </div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">21 Jul · Osaka → Kyoto</div>
+        <div class="focus-sub">7月21日周二 · 从九条南日式民宿前往京都四条乌丸，路线以阪急京都线为主。</div>
+      </div>
+      <div class="focus-badge">Local Rail · 刷卡即可</div>
+    </div>
+
+    <div class="step-list">
+      <div class="route-step">
+        <div class="step-time">Flexible<span>Hotel → Umeda</span></div>
+        <div class="step-main"><strong>九条南日式民宿 → 大阪梅田 / Osaka-Umeda</strong><br>从民宿先到大阪梅田方向，带行李时以少换乘为优先。可以刷 IC 卡，若看到 Visa touch 支持闸机也可尝试 Apple Pay Visa。</div>
+        <div class="step-cost"><strong>市内短程</strong><br>约 ¥250–400 JPY / 人。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">Flexible<span>Hankyu Kyoto Line</span></div>
+        <div class="step-main"><strong>大阪梅田 → 乌丸 / Karasuma</strong><br>乘阪急京都线前往京都乌丸站。乌丸站距离相铁 FRESA INN 京都四条乌丸较近，适合直接入住。阪急这段比新干线或 JR 更适合你们住宿位置。</div>
+        <div class="step-cost"><strong>约 ¥410 JPY / 人</strong><br>刷 IC 卡；现场可看是否支持 Visa touch。</div>
+      </div>
+    </div>
+
+    <div class="risk-grid">
+      <div class="risk-card"><strong>不买 JR Pass</strong>这段走阪急，JR Kansai Mini Pass 不覆盖核心路线。</div>
+      <div class="risk-card"><strong>到站逻辑</strong>乌丸 / 四条一带就是酒店区域，不需要先绕去京都站。</div>
+      <div class="risk-card"><strong>当天安排</strong>7/21 可作为移动+京都轻量晚间散步日，完整京都游放 7/22。</div>
+    </div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">22 Jul · Kyoto Full Day</div>
+        <div class="focus-sub">7月22日周三 · 京都完整游玩日。先占位为“公交地铁多次移动”版本，后续按景点优先级微调。</div>
+      </div>
+      <div class="focus-badge">1-Day Pass Candidate</div>
+    </div>
+    <div class="option-grid">
+      <div class="option-card primary"><div class="option-title">基础路线占位</div><div class="option-meta">四条乌丸酒店 → 伏见稻荷 → 清水寺 / 二年坂三年坂 → 祇园 → 鸭川 / 四条乌丸。适合第一次京都经典线，步行较多。</div></div>
+      <div class="option-card"><div class="option-title">分散路线占位</div><div class="option-meta">如果加入金阁寺、岚山、二条城等较远点，当天交通次数会上升，更适合买地下铁・巴士一日券。</div></div>
+      <div class="option-card"><div class="option-title">交通券</div><div class="option-meta">京都地下铁・巴士一日券 ¥1100 JPY / 人。坐 5 次左右基本回本，6 次以上开始省钱；不覆盖 JR、阪急、近铁、京阪电车。</div></div>
+    </div>
+    <div class="placeholder-note">后续需要补充：京都当天景点顺序、是否加入岚山/金阁寺、午饭位置、晚上是否回四条乌丸附近吃饭。</div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">23 Jul · Kyoto → Mishima → Kawaguchiko → Tokyo</div>
+        <div class="focus-sub">7月23日周四 · 本行程交通强度最高的一天，需要先锁定两段大巴，再倒推新干线。</div>
+      </div>
+      <div class="focus-badge">Frozen Plan · 已冻结方案</div>
+    </div>
+
+    <div class="step-list">
+      <div class="route-step">
+        <div class="step-time">07:15–07:30<span>Hotel departure</span></div>
+        <div class="step-main"><strong>相铁 FRESA INN 京都四条乌丸 → 四条站 → 京都站</strong><br>从酒店出发，步行到四条站，乘京都市营地铁乌丸线到京都站。当天带行李，建议不要卡点，进站后先确认新干线乘车口。</div>
+        <div class="step-cost"><strong>约 ¥220 JPY / 人</strong><br>刷 IC 卡即可。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">08:00–08:30<span>Shinkansen</span></div>
+        <div class="step-main"><strong>京都站 → 三岛站 Mishima</strong><br>乘东海道新干线，目标搭乘早上 08:00–08:30 左右从京都出发的车次，预计 10:15–10:45 到三岛。必须确认车次停靠 <em>三岛 / Mishima / 三島</em>，优先 Hikari 或 Kodama。新干线可 7/22 在京都站线下购买，也可官网/平台提前购买。自由席可以，指定席更省心。</div>
+        <div class="step-cost"><strong>约 ¥10,780 JPY / 人</strong><br>基础乘车券 + 新干线特急券。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">10:45–11:20<span>Transfer buffer</span></div>
+        <div class="step-main"><strong>三岛站换乘 · 南口 2号线</strong><br>到达三岛后前往 <em>Mishima Station South Exit / 三島駅南口</em>，找到 2号线巴士站。这里预留 30–45 分钟，主要用于找站台、上厕所、买水或简单补给。</div>
+        <div class="step-cost"><strong>无额外预算</strong><br>注意不要走到北口。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">11:20–12:50<span>Fujikyu Bus</span></div>
+        <div class="step-main"><strong>三岛站南口2号线 → 河口湖站</strong><br>富士急行巴士，0009 航班，特快 三岛/河口湖 Liner。中途 12:25 停富士山山中湖，12:40 停富士急乐园，最终 12:50 到河口湖站。它写山中湖是中途站，不是买错。车辆显示无厕所，上车前先去厕所。</div>
+        <div class="step-cost"><strong>¥2,500 JPY / 人</strong><br>需提前订票。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">12:50–17:00<span>Kawaguchiko</span></div>
+        <div class="step-main"><strong>河口湖轻量游览</strong><br>到站后先处理行李寄存和午饭。下午不安排忍野八海或远距离多点联动，优先河口湖站周边、湖边散步、天上山缆车或一个视野点。核心原则是轻量停留，不把这天变成暴走。</div>
+        <div class="step-cost"><strong>现场预算</strong><br>寄存、午饭、短程交通另计。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">17:00 / 17:30<span>Highway bus</span></div>
+        <div class="step-main"><strong>河口湖站 → 东京站日本桥口</strong><br>优先订 17:00 或 17:30 左右出发的高速巴士，目标到达东京站日本桥口。不要优先选新宿方向，因为东京住宿在日本桥浜町，东京站日本桥口更顺。</div>
+        <div class="step-cost"><strong>约 ¥2,200–3,000 JPY / 人</strong><br>建议提前订票。</div>
+      </div>
+
+      <div class="route-step">
+        <div class="step-time">19:05–20:00<span>Tokyo arrival</span></div>
+        <div class="step-main"><strong>东京站日本桥口 → N+ Hotel Tokyo Nihonbashi</strong><br>到东京后优先短程打车到酒店。当天已经经历新干线、大巴、河口湖停留和晚间进东京，4人带行李不建议再折腾复杂地铁换乘。</div>
+        <div class="step-cost"><strong>短程打车分摊</strong><br>现场按实际费用 A。</div>
+      </div>
+    </div>
+
+    <div class="risk-grid">
+      <div class="risk-card"><strong>订票顺序</strong>先订三岛→河口湖与河口湖→东京两段大巴，再倒推京都→三岛新干线。</div>
+      <div class="risk-card"><strong>关键词</strong>三岛站南口2号线、Kawaguchiko Station、Tokyo Station Nihonbashi Exit。不要把山中湖当成终点。</div>
+      <div class="risk-card"><strong>当天原则</strong>新干线不压极限换乘，河口湖只做轻量游览，晚上到东京后优先打车进酒店。</div>
+    </div>
+
+    <div class="cost-summary">
+      <div><strong>核心交通预算：</strong>约 ¥15,700–16,500 JPY / 人，不含京都市内到站、河口湖现场、东京短程打车。</div>
+      <div><strong>必须提前锁定：</strong>三岛→河口湖 11:20 巴士；河口湖→东京 17:00/17:30 巴士。</div>
+    </div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">24 Jul · Tokyo City Day</div>
+        <div class="focus-sub">7月24日周五 · 东京市区占位。住宿在日本桥浜町，适合按“经典景点 / 购物 / 展览 / 老街区”组合。</div>
+      </div>
+      <div class="focus-badge">Placeholder · 待细化</div>
+    </div>
+    <div class="option-grid">
+      <div class="option-card primary"><div class="option-title">经典东京线</div><div class="option-meta">日本桥 / 浅草 / 上野 / 秋叶原 / 银座等，可按体力和天气组合。交通以地铁、都营、JR短途为主。</div></div>
+      <div class="option-card"><div class="option-title">购物街区线</div><div class="option-meta">银座、涩谷、新宿或池袋择一到两个，不建议一天把东京所有商业区都塞满。</div></div>
+      <div class="option-card"><div class="option-title">交通支付</div><div class="option-meta">默认刷 Suica/ICOCA；如遇 Toei Subway、京急、东急、京王、小田急、京成等支持 Visa touch 的线路，可尝试 Apple Pay Visa。</div></div>
+    </div>
+    <div class="placeholder-note">后续需要补充：东京当天主线、是否买 Tokyo Subway Ticket、晚餐/甜品/购物点。</div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">25 Jul · Tokyo Disney Options</div>
+        <div class="focus-sub">7月25日周六 · 东京迪士尼日保留两种方案：极限 1天2园，或主玩 Disneyland。两种方案都先放进框架，后续按票种、体力和预算决定。</div>
+      </div>
+      <div class="focus-badge">Two Options · 两方案</div>
+    </div>
+    <div class="option-grid">
+      <div class="option-card warn"><div class="option-title">Option A · 极限 1天2园</div><div class="option-meta">预算暂记 <strong>¥781 RMB / 人</strong>。需要后续确认 7/25 当天是否有可购买的 1-Day Park Hopper / 双园票种，以及入园规则。两个园之间移动可使用 Disney Resort Line / 园区间交通，时间成本需要写入当天安排。</div></div>
+      <div class="option-card primary"><div class="option-title">Option B · 主玩 Tokyo Disneyland</div><div class="option-meta">预算暂记 <strong>¥457 RMB / 人</strong>。只选 Disneyland，一天集中玩一个园，体力压力更低，也更适合周六人多时减少排队和移动损耗。</div></div>
+    </div>
+    <div class="step-list" style="margin-top:14px;">
+      <div class="route-step"><div class="step-time">Morning<span>Hotel → Maihama</span></div><div class="step-main"><strong>N+ Hotel Tokyo Nihonbashi → 舞浜站 / Maihama</strong><br>从日本桥浜町一带出发，可经东京站或八丁堀换乘 JR 京叶线到舞浜。早上建议按开园时间倒推。</div><div class="step-cost"><strong>约 ¥400–700 JPY / 人 / 单程</strong><br>刷 IC 卡。</div></div>
+      <div class="route-step"><div class="step-time">Daytime<span>Park plan</span></div><div class="step-main"><strong>Option A 双园 / Option B 主 Land</strong><br>Option A 需要在两个园之间预留移动与重新入园时间；Option B 则把游玩、餐饮和纪念品集中在 Disneyland。</div><div class="step-cost"><strong>纪念品另计</strong><br>建议单独设 ¥250–400 RMB / 乐园起步预算。</div></div>
+      <div class="route-step"><div class="step-time">Night<span>Return</span></div><div class="step-main"><strong>舞浜站 → 东京市区 / 酒店</strong><br>看烟花或夜间巡游后回酒店。若非常疲惫，可考虑四人短程打车到更顺的换乘点，但不要把打车作为基础预算。</div><div class="step-cost"><strong>刷 IC 卡 / 现场决定</strong><br>晚高峰和闭园后人流较大。</div></div>
+    </div>
+    <div class="placeholder-note">重要备注：双园方案先作为预算与结构占位，不写死为已确认可行；后续要以东京迪士尼官方当日票种和平台可售情况为准。</div>
+  </div>
+
+  <div class="focus-day">
+    <div class="focus-head">
+      <div>
+        <div class="focus-title">26 Jul · Tokyo Airport Split</div>
+        <div class="focus-sub">7月26日周日 · 四人分流去机场：2人去羽田 HND，2人去成田 NRT。住宿位置靠近 T-CAT，因此两组都优先保留机场大巴方案。</div>
+      </div>
+      <div class="focus-badge">HND ×2 / NRT ×2</div>
+    </div>
+    <div class="option-grid">
+      <div class="option-card primary"><div class="option-title">HND group · 2人去羽田</div><div class="option-meta"><span class="mini-tag">优先</span> N+ Hotel → T-CAT → Haneda Airport。机场大巴约 <strong>¥1000 JPY / 人</strong>，T-CAT 到羽田约 20 分钟级别，适合带行李。备选为京急 / 地铁组合。</div></div>
+      <div class="option-card"><div class="option-title">NRT group · 2人去成田</div><div class="option-meta"><span class="mini-tag">优先</span> N+ Hotel → T-CAT → Narita Airport。机场大巴约 <strong>¥3100 JPY / 人</strong>。成田较远，必须按航班时间提前倒推，宁可早到不要卡点。</div></div>
+    </div>
+    <div class="step-list" style="margin-top:14px;">
+      <div class="route-step"><div class="step-time">Before leaving<span>Hotel → T-CAT</span></div><div class="step-main"><strong>N+ Hotel Tokyo Nihonbashi → T-CAT</strong><br>酒店到 T-CAT 距离较近，可步行或短程打车。四人分流前，建议先在酒店确认行李、护照、机票和机场航站楼。</div><div class="step-cost"><strong>步行 / 短程打车</strong><br>按行李和天气决定。</div></div>
+      <div class="route-step"><div class="step-time">HND team<span>Haneda Airport</span></div><div class="step-main"><strong>T-CAT → 羽田机场</strong><br>适合 14:00 HND T3 出发组。建议提前一天查好 T-CAT 发车时刻，发车前 15–20 分钟到 T-CAT。</div><div class="step-cost"><strong>约 ¥1000 JPY / 人</strong><br>机场大巴。</div></div>
+      <div class="route-step"><div class="step-time">NRT team<span>Narita Airport</span></div><div class="step-main"><strong>T-CAT → 成田机场</strong><br>适合去成田的两人。成田距离远，需按具体航班时间倒推离开酒店时间，建议预留堵车和安检时间。</div><div class="step-cost"><strong>约 ¥3100 JPY / 人</strong><br>机场大巴。</div></div>
+    </div>
+    <div class="placeholder-note">后续需要补充：两组具体航班时间、航站楼、T-CAT 当天班次截图、是否提前线上购票。</div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-en">Booking Checklist</div>
+    <div class="section-cn">待订与执行清单</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <ul class="todo-list">
+    <li><strong>需要提前订：</strong>大阪⇄松江高速巴士、三岛→河口湖 11:20 巴士、河口湖→东京 17:00/17:30 高速巴士、USJ 门票、东京迪士尼门票；迪士尼需在“1天2园 / 主Land”之间确认最终票种。</li>
+    <li><strong>可以线下买：</strong>京都→三岛新干线，可 7/22 在京都站提前一天购买；买自由席或指定席均可，但必须确认停靠三岛 Mishima。</li>
+    <li><strong>不建议购买：</strong>JR Kansai Mini Pass，目前路线以南海、近铁、阪急、高速巴士与新干线为主，JR Pass 不匹配。</li>
+    <li><strong>京都 7/22 可考虑：</strong>地下铁・巴士一日券 ¥1100，如果当天坐 5 次左右基本回本，6 次以上开始省钱。</li>
+    <li><strong>Apple Pay Visa 返现：</strong>南海、近铁、大阪地铁、阪急、阪神、部分东京私铁/都营可现场看 Visa touch 标识尝试；新干线和提前预约大巴不要指望。</li>
+    <li><strong>机场分流：</strong>7/26 两人去 HND、两人去 NRT，均优先从 T-CAT 出发；HND 暂记 ¥1000 JPY / 人，NRT 暂记 ¥3100 JPY / 人。</li>
+  </ul>
+
+  <div class="section-head">
+    <div class="section-en">Food List Placeholder</div>
+    <div class="section-cn">美食清单预留区</div>
+    <div class="section-rule"></div>
+  </div>
+
+  <div class="food-wrap">
+    <div class="food-city">
+      <h3>Osaka · 大阪</h3>
+      <div class="food-list">
+        <div class="food-item"><strong>千房 Chibo</strong><br>大阪烧，主选之一。</div>
+        <div class="food-item"><strong>福太郎 Fukutarou</strong><br>大阪烧 / 炒面，朋友推荐，梅田或本店待定。</div>
+        <div class="food-item"><strong>萬両 まんりょう</strong><br>心斋桥附近大阪烧/铁板烧备选，牛筋大阪烧、炒面、蒜香鸡腿肉。</div>
+        <div class="food-item"><strong>踊りだこ 道頓堀店</strong><br>章鱼烧备选。</div>
+        <div class="food-item"><strong>本家大たこ</strong><br>章鱼烧备选。</div>
+        <div class="food-item"><strong>博多串焼き バッテンよかとぉ</strong><br>美国村店，重点：猪舌根。</div>
+        <div class="food-item"><strong>宮田麺児</strong><br>心斋桥/道顿堀附近，主打蘸面 / つけ麺。</div>
+        <div class="food-item"><strong>黒毛和牛焼肉 道頓堀みつる</strong><br>心斋桥总店，黑毛和牛烧肉。</div>
+        <div class="food-item"><strong>らーめん亀王 道頓堀</strong><br>红辣番茄芝士面 + 溏心蛋。</div>
+        <div class="food-item"><strong>HARBS / Strawberry Mania / Nonkiya</strong><br>甜品与关东煮备选，按路线现场选择。</div>
+      </div>
+    </div>
+    <div class="food-city">
+      <h3>Nara · 奈良</h3>
+      <div class="food-list">
+        <div class="food-item"><strong>志津香釜饭</strong><br>奈良釜饭，适合作为奈良一日游正餐候选。</div>
+        <div class="food-item"><strong>中谷堂 手打麻薯</strong><br>奈良经典小吃，适合路过打卡。</div>
+      </div>
+    </div>
+    <div class="food-city">
+      <h3>Kyoto / Fuji / Tokyo · 待补充</h3>
+      <div class="food-note">
+        这里预留后续补充位置：京都可按清水寺/祇园/四条乌丸路线补餐厅；河口湖按车站周边和湖边轻量午餐补；东京按日本桥、迪士尼日、购物街区继续添加。
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <div>Japan Travel Plan · Draft Framework · July 2026</div>
+  <div class="page-tag">FULL PLACEHOLDER / 03</div>
+</div>
+
+</body>
+</html>
